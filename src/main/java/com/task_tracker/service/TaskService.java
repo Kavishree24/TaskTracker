@@ -22,13 +22,13 @@ public class TaskService {
                 .id(taskDTO.getId())
                 .description(taskDTO.getDescription())
                 .status(taskDTO.getStatus())
-                .createdAt(taskDTO.getCreatedAt())
-                .updatedAt(taskDTO.getUpdatedAt())
+//                .createdAt(taskDTO.getCreatedAt())
+//                .updatedAt(taskDTO.getUpdatedAt())
                 .build();
 
         taskRepository.save(taskEntity);
         return TaskDTO.builder()
-                .id(taskDTO.getId())
+                .id(taskEntity.getId())
                 .description(taskEntity.getDescription())
                 .status(taskEntity.getStatus())
                 .createdAt(taskEntity.getCreatedAt())
@@ -41,11 +41,11 @@ public class TaskService {
         TaskEntity taskEntity = taskRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"id not found"));
         taskEntity.setDescription(taskDTO.getDescription());
         taskEntity.setStatus(taskDTO.getStatus());
-        taskEntity.setCreatedAt(taskDTO.getCreatedAt());
-        taskEntity.setUpdatedAt(taskDTO.getUpdatedAt());
+//        taskEntity.setCreatedAt(taskDTO.getCreatedAt());
+//        taskEntity.setUpdatedAt(taskDTO.getUpdatedAt());
         taskRepository.save(taskEntity);
         return TaskDTO.builder()
-                .id(taskDTO.getId())
+                .id(taskEntity.getId())
                 .description(taskEntity.getDescription())
                 .status(taskEntity.getStatus())
                 .createdAt(taskEntity.getCreatedAt())
@@ -63,7 +63,7 @@ public class TaskService {
     public TaskDTO updateTaskStatus(String id , TaskDTO taskDTO){
         TaskEntity taskEntity = taskRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"id not found"));
         taskEntity.setStatus(taskDTO.getStatus());
-        taskEntity.setUpdatedAt(taskDTO.getUpdatedAt());
+//        taskEntity.setUpdatedAt(taskDTO.getUpdatedAt());
         taskRepository.save(taskEntity);
         return TaskDTO.builder()
                 .id(taskEntity.getId())
